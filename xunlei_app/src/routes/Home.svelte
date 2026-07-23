@@ -139,6 +139,19 @@
 
   const newProjects = [
     {
+      id: 'retrieval-augmented-generation',
+      title: 'Retrieval-Augmented Generation (RAG)',
+      description:
+        'This project demonstrates a Retrieval-Augmented Generation workflow that grounds large language model responses in current external information. By retrieving relevant context from web search and real-time APIs before generation, the system helps reduce outdated or inaccurate answers and produces more reliable, context-aware responses.',
+      tags: ['NLP', 'Machine Learning'],
+      language: 'Python',
+      repo: 'https://github.com/xunlei7/RAG',
+      live: '',
+      previewUrl: '',
+      image: '/rag.png',
+      accent: '#6f63a7'
+    },
+    {
       id: 'dsan-6700-final-project-group-5',
       title: 'SnapStyle — Smart Wardrobe Assistant',
       description:
