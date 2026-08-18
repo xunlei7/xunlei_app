@@ -17,9 +17,10 @@ information in a single-page layout.
 
 ## Featured Projects
 
-- [Retrieval-Augmented Generation (RAG)](https://github.com/xunlei7/RAG) —
-  grounds LLM responses with current context retrieved from web search and
-  real-time APIs.
+- [Real-Time Transit RAG System](https://github.com/xunlei7/TransitGuard) —
+  answers NYC subway status and arrival questions using freshness-validated
+  MTA GTFS-Realtime evidence, with explicit abstention when evidence is stale
+  or incomplete.
 - [SnapStyle — Smart Wardrobe Assistant](https://github.com/CJ-TA-ORG/dsan-6700-f25-final-project-group-5)
 - [Reddit Big Data Analysis](https://github.com/gu-dsan6000/fall-2025-project-team11)
 - [D.C. Green Space Equity](https://github.com/xunlei7/dc-green-space-equity)

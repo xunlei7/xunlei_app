@@ -139,13 +139,13 @@
 
   const newProjects = [
     {
-      id: 'retrieval-augmented-generation',
-      title: 'Retrieval-Augmented Generation (RAG)',
+      id: 'real-time-transit-rag-system',
+      title: 'Real-Time Transit RAG System',
       description:
-        'This project demonstrates a Retrieval-Augmented Generation workflow that grounds large language model responses in current external information. By retrieving relevant context from web search and real-time APIs before generation, the system helps reduce outdated or inaccurate answers and produces more reliable, context-aware responses.',
+        'TransitGuard is an evidence-gated question-answering system for New York City subway status and arrivals. It retrieves official MTA GTFS-Realtime data, validates that the evidence is fresh and complete, and returns either a grounded answer or an explicit abstention when reliable evidence is unavailable. An optional local Ollama model parses varied user language without supplying transit facts.',
       tags: ['NLP', 'Machine Learning'],
       language: 'Python',
-      repo: 'https://github.com/xunlei7/RAG',
+      repo: 'https://github.com/xunlei7/TransitGuard',
       live: '',
       previewUrl: '',
       image: '/rag.png',
