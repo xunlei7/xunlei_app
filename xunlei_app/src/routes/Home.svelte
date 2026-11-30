@@ -89,7 +89,9 @@
   };
 
   const projectImages = {
-    'Toxic Comments Detection System in AI Arte': '/toxic-comments-ai-art.png'
+    'Coffee-Bean-Brochure': '/coffee-bean-brochure.png',
+    'Toxic Comments Detection System in AI Arte': '/toxic-comments-ai-art.png',
+    'YouTube-Video-Success': '/youtube-video-success.png'
   };
 
   const projectCategoryTags = {
@@ -131,7 +133,7 @@
       language: project.language,
       repo: project.httpsLink,
       live: project.website,
-      previewUrl: project.website || '',
+      previewUrl: projectImages[project.name] ? '' : project.website || '',
       image: projectImages[project.name] || project.image || '',
       accent: ['#303741', '#263342', '#3b3f49'][index % 3]
     };
