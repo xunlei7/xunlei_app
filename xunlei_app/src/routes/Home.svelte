@@ -2,6 +2,21 @@
   import { isDayTime, toggleTheme } from '../stores/theme.js';
   import { projects as projectData } from '../data/data.js';
 
+  /**
+   * @typedef {Object} Project
+   * @property {string} id
+   * @property {string} title
+   * @property {string} description
+   * @property {string[]} tags
+   * @property {string} language
+   * @property {string} repo
+   * @property {string} live
+   * @property {string} previewUrl
+   * @property {string} image
+   * @property {string} accent
+   * @property {string} [previewMode]
+   */
+
   const profile = {
     name: 'Xun Lei',
     chineseName: '雷 迅',
@@ -81,6 +96,7 @@
     year: '2023'
   };
 
+  /** @type {Record<string, string>} */
   const projectDescriptions = {
     'Coffee-Bean-Brochure':
       "We created this online coffee brochure to walk you through the different types of coffee beans, the processing steps they undergo, their geospatial distribution around the world, and trends in the global coffee bean market. Finally, we'll also take a look at how people talk about coffee online — especially on platforms like Reddit.",
@@ -88,18 +104,21 @@
       'This project analyzes online discussions around AI-generated art by detecting toxic comments and exploring public sentiment. As AI art sparks both excitement and criticism, the system helps identify harmful language, classify toxicity, and reveal the emotional and social dynamics shaping conversations about creativity, technology, and digital communities.'
   };
 
+  /** @type {Record<string, string>} */
   const projectImages = {
     'Coffee-Bean-Brochure': '/coffee-bean-brochure.png',
     'Toxic Comments Detection System in AI Arte': '/toxic-comments-ai-art.png',
     'YouTube-Video-Success': '/youtube-video-success.png'
   };
 
+  /** @type {Record<string, string[]>} */
   const projectCategoryTags = {
     'Coffee-Bean-Brochure': ['Data Visualization'],
     'Toxic Comments Detection System in AI Arte': ['NLP', 'Machine Learning'],
     'YouTube-Video-Success': ['Machine Learning', 'Statistical Learning']
   };
 
+  /** @type {string[]} */
   const projectDisplayOrder = [
     'Coffee-Bean-Brochure',
     'Toxic Comments Detection System in AI Arte',
@@ -125,6 +144,12 @@
   const mappedProjects = projectDisplayOrder.map((projectName, index) => {
     const project = projectData.find((item) => item.name === projectName);
 
+    if (!project) {
+      throw new Error(`Project data not found for "${projectName}".`);
+    }
+
+    const website = 'website' in project && project.website ? project.website : '';
+
     return {
       id: project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
       title: project.name,
@@ -132,9 +157,9 @@
       tags: projectCategoryTags[project.name] || project.tags || [],
       language: project.language,
       repo: project.httpsLink,
-      live: project.website,
-      previewUrl: projectImages[project.name] ? '' : project.website || '',
-      image: projectImages[project.name] || project.image || '',
+      live: website,
+      previewUrl: projectImages[project.name] ? '' : website,
+      image: projectImages[project.name] || '',
       accent: ['#303741', '#263342', '#3b3f49'][index % 3]
     };
   });
@@ -207,6 +232,7 @@
     }
   ];
 
+  /** @type {Project[]} */
   const featuredProjects = [
     mappedProjects[0],
     salesDashboardProject,
@@ -236,6 +262,9 @@
           project.tags.some((tag) => tag.toLowerCase().includes(activeProjectFilter.toLowerCase()))
         );
 
+  /** @type {Project[][]} */
+  let projectRows = [];
+
   $: projectRows = filteredProjects.reduce((rows, project, index) => {
     if (index % 2 === 0) {
       rows.push([project]);
@@ -243,7 +272,7 @@
       rows[rows.length - 1].push(project);
     }
     return rows;
-  }, []);
+  }, /** @type {Project[][]} */ ([]));
 
   const navItems = [
     { id: 'about', label: 'About Me' },
@@ -254,6 +283,7 @@
     { id: 'resume', label: 'Resume' }
   ];
 
+  /** @param {Project} project */
   const selectProject = (project) => {
     if (showProjectModal && selectedProject.id === project.id) {
       closeProjectModal();
@@ -267,11 +297,13 @@
     showProjectModal = false;
   };
 
+  /** @param {string} filter */
   const setProjectFilter = (filter) => {
     activeProjectFilter = filter;
     closeProjectModal();
   };
 
+  /** @param {string} id */
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
@@ -279,6 +311,7 @@
     }
   };
 
+  /** @param {MouseEvent} event */
   const handleWindowClick = (event) => {
     if (!showProjectModal || !(event.target instanceof Element)) {
       return;

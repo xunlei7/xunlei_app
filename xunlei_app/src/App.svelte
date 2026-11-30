@@ -5,8 +5,10 @@
   import Privacy from './routes/Privacy.svelte';
   import NotFound from './routes/NotFound.svelte';
   import { isDayTime, updateThemeByTime } from './stores/theme.js';
-  
-  let currentPage = "home";
+
+  /** @typedef {'home' | 'privacy' | 'notFound'} Page */
+  /** @type {Page} */
+  let currentPage = 'home';
 
   
   // 组件映射
@@ -19,14 +21,15 @@
   // 初始化页面，根据当前路径设置页面
   function updatePage() {
     const path = window.location.pathname.replace("/", "") || "home";
-    if (pageComponents[path]) {
-      currentPage = path; // 根据路径显示页面
+    if (path in pageComponents) {
+      currentPage = /** @type {Page} */ (path); // 根据路径显示页面
     } else {
       currentPage = "notFound"; // 如果路径无效，显示 404 页面
     }
   }
 
   // 页面导航函数
+  /** @param {Page} page */
   function navigateTo(page) {
     currentPage = page; // 更新当前页面
     window.history.pushState({}, "", `/${page === "home" ? "" : page}`); // 更新地址栏
@@ -54,7 +57,7 @@
     {#if currentPage === "home"}
       <Home />
     {:else}
-      <svelte:component this="{pageComponents[currentPage]}" />
+      <svelte:component this={pageComponents[currentPage]} />
     {/if}
   </main>
  

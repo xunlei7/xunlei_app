@@ -4,19 +4,25 @@
     export let name = "";
     export let description = "";
     export let language = "";
+    /** @type {string[]} */
     export let tags = [];
     export let httpsLink = "";
     export let sshLink = "";
     export let website = "";
 
     export let currentPopup = "";
-    export let setCurrentPopup;
+    /** @type {(value: string) => void} */
+    export let setCurrentPopup = () => {};
+    /** @type {string[]} */
     export let hoveredLanguages = [];
+    /** @type {() => void} */
     export let onMouseEnter = () => {};
+    /** @type {() => void} */
     export let onMouseLeave = () => {};
 
     let selectedProtocol = "HTTPS";
     let copied = false;
+    /** @type {ReturnType<typeof setTimeout> | undefined} */
     let copyTimeout;
 
     $: cloneUrl = selectedProtocol === "HTTPS"
@@ -29,6 +35,7 @@
 
     $: canOpenLink = selectedProtocol === "HTTPS" || selectedProtocol === "Website";
 
+    /** @type {Record<string, string>} */
     const languageColors = {
         Svelte: "#FF3E00",
         Python: "#3572A5",
@@ -196,9 +203,14 @@
         }
     };
 
+    /** @param {MouseEvent} event */
     const handleOutsideClick = (event) => {
         const popup = document.querySelector(`.popup[data-name="${name}"]`);
         const codeButton = document.querySelector(`.code-button[data-name="${name}"]`);
+
+        if (!(event.target instanceof Node)) {
+            return;
+        }
 
         if (
             (popup && popup.contains(event.target)) ||
@@ -212,6 +224,7 @@
         }
     };
 
+    /** @param {string} protocol */
     const handleProtocolChange = (protocol) => {
         selectedProtocol = protocol;
         copied = false; // Reset copied state when protocol changes
@@ -691,6 +704,7 @@
         overflow: hidden;
         display: -webkit-box;
         -webkit-line-clamp: 4;
+        line-clamp: 4;
         -webkit-box-orient: vertical;
     }
 
